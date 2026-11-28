@@ -18,6 +18,7 @@ const {
   DB_USER = 'root',
   DB_PASSWORD = '',
   DB_NAME = 'warung_db',
+  DB_SSL = 'false',
   JWT_SECRET,
   CORS_ORIGINS = 'http://localhost:5173',
   STORE_NAME = 'Warung Sembako',
@@ -40,10 +41,13 @@ const pool = mysql.createPool({
   user: DB_USER,
   password: DB_PASSWORD,
   database: DB_NAME,
+  ssl: DB_SSL === 'true'
+    ? { minVersion: 'TLSv1.2' }
+    : undefined,
   charset: 'utf8mb4',
   waitForConnections: true,
   connectionLimit: 10,
-  decimalNumbers: true, // DECIMAL dikembalikan sebagai number, bukan string
+  decimalNumbers: true,
 });
 
 async function withTransaction(fn) {
